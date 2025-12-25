@@ -36,6 +36,8 @@ import { SCROLL_AMOUNT, PRESICION_LENGTH } from "../constants/common";
 import { useWeb3React } from "@web3-react/core";
 import WinnerTable from "../components/winner/WinnerTable";
 import WinnerCardComponent from "../components/WinnerCardComponent";
+import { getTransactions } from "../services/dashboard.service";
+import RecentActivity from "../components/dashboard/RecentActivity";
 
 const Tabs = () => {
   return (
@@ -64,6 +66,7 @@ const Tabs = () => {
 
 const Dashboard: React.FC<{}> = () => {
   const { account } = useWeb3React();
+  const transactions = getTransactions();
   const {
     lumanagiPredictionV1Contract,
     postTransaction,
@@ -587,6 +590,9 @@ const Dashboard: React.FC<{}> = () => {
       </div>
       <div className="flex flex-col items-center mx-20">
         <WinnerTable />
+      </div>
+      <div className="flex flex-col items-center mx-20  my-10">
+        <RecentActivity transactions={transactions} />
       </div>
     </div>
   );
